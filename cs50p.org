@@ -1,0 +1,351 @@
+#+title: cs50p
+#+startup: overview
+
+* 0 — Functions & variables
+** Hello, world!
+#+begin_src python
+print("hello, world")
+#+end_src
+computers only understand 0s and 1s, so it needs an interpreter to translate the human text to the language the computer understands.
+*** Functions
+functions are verbs/actions that the computer knows how to execute. in hello.py, the function is `print`, which knows to print in the terminal, and it takes an argument, which defines what will be printed. the printed outcome is a side effect.
+*** Variables
+return values: input gives back a value — the user's input; it gets read, and handed back. we now need to store it. variables are containers for values within programs.
+#+begin_src
+name = input("what's your name? ")
+print("hello,", name)
+#+end_src
+= doesn't mean equality, but assignment
+
+https://docs.python.org
+#+begin_src python
+print(*objects, sep=' ', end='\n', file=None, flush=False)
+#+end_src
+arguments vs parameters: parameters are arguments that can be taken by a function.
+#+begin_src python
+name = input("what's your name? ")
+print("hello, ", end="")
+print(name)
+#+end_src
+interesting. the output is `hello, corinna`. positional parameters (in print, the first argument gets printed first, the second is second...) vs named parameters (sep, end).
+
+format strings:
+#+begin_src python
+name = input("what's your name? ")
+print(f"hello, {name}!")
+#+end_src
+*** Methods
+#+begin_src python
+name = input("what's your name? ")
+name = name.strip().title()
+print(f"hello, {name}!")
+#+end_src
+
+#+begin_src python
+name = input("what's your name? ")
+name = name.strip().title()
+first, last = name.split(" ")
+print(f"hello, {first}!")
+#+end_src
+ouput example:
+#+begin_src
+python hello.py
+what's your name?             corinna BUzZi
+hello, Corinna!
+#+end_src
+** Data types — `calculator.py`
+#+begin_src python
+x = input("what's x? ")
+y = input("what's y? ")
+z = x + y
+print(z)
+#+end_src
+the outputs concatenates, it doesn't add. the input function takes strings as values, not ints, so it gets read as, for example, "3", not 3.
+
+solution 1:
+#+begin_src python
+x = input("what's x? ")
+y = input("what's y? ")
+z = int(x) + int(y)
+print(z)
+#+end_src
+int is a function as well as a data type, so it converts whichever value to int.
+do we really need z at all though?
+
+solution 2:
+#+begin_src python
+x = int(input("what's x? "))
+y = int(input("what's y? "))
+print(x+y)
+#+end_src
+nesting functions!
+
+but always sensible. this would be wrong:
+#+begin_src python
+print(int(input("what's x? ")) + int(input("what's y? ")))
+#+end_src
+
+floats:
+#+begin_src python
+x = float(input("What's x? "))
+y = float(input("What's y? "))
+print(x + y)
+#+end_src
+this allows for values such as 1.2
+
+rounding to nearest integer
+#+begin_src python
+# Get the user's input
+x = float(input("What's x? "))
+y = float(input("What's y? "))
+
+# Create a rounded result
+z = round(x + y)
+
+# Print the result
+print(z)
+#+end_src
+
+formatting:
+#+begin_src python
+# Get the user's input
+x = float(input("What's x? "))
+y = float(input("What's y? "))
+
+# Create a rounded result
+z = round(x + y)
+
+# Print the formatted result
+print(f"{z:,}")
+#+end_src
+
+rounding to nearest number of digits:
+#+begin_src python
+# Get the user's input
+x = float(input("What's x? "))
+y = float(input("What's y? "))
+
+# Create a rounded result
+z = round(x + y)
+
+# Print the result
+print(z)
+#+end_src
+or, using formatting:
+#+begin_src python
+# Get the user's input
+x = float(input("What's x? "))
+y = float(input("What's y? "))
+
+# Calculate the result
+z = x / y
+
+# Print the result
+print(f"{z:.2f}")
+#+end_src
+** Creating functions — `def hello()`
+#+begin_src python
+def hello(to):
+    print("hello,", to)
+
+name = input("what's your name? ")
+hello(name)
+#+end_src
+
+!!!
+#+begin_src python
+
+
+def hello(to="world"):
+
+
+def hello(to="world"):
+    print("hello,", to)
+
+main()
+#+end_src
+!!!
+
+this would be wrong:
+#+begin_src python
+def main():
+    name = input("what's your name? ")
+    hello()
+
+
+def hello():
+    print("hello,", name)
+
+main()
+#+end_src
+scope issue!
+
+!!!
+#+begin_src python
+def main():
+    x = int(input("what's x? "))
+    print("x squared is:", square(x))
+
+def square(n):
+    return n * n;
+main()
+#+end_src
+!!! beautiful.
+
+\** = raise n to the power of 2
+pow() = (n, 2) n to the power of 2. python's own function taking 2 arguments.
+** DONE Problem set 0
+*** DONE Indoor voice
+*** DONE Playback speed
+*** DONE Making faces
+*** DONE Einstein
+*** DONE Tip calculator
+
+* 1 — Conditionals
+** compare.py — basic if then + elif/else + or
+*** if
+conditionals allow your program to make decisions, choosing one path over another based on specified conditions
+#+begin_src python
+x = int(input("what's x? "))
+y = int(input("what's y? "))
+
+if x < y:
+    print("x is less than y.")
+#+end_src
+if boolean expression (then):
+        indentation
+
+#+begin_src python
+if x < y:
+    print("x is less than y.")
+if x > y:
+    print("y is less than x.")
+if x == y:
+    print("x & y are equal.")
+#+end_src
+*** elif
+elif allows questions that take into account if a previous question had a true or false answer
+#+begin_src python
+if x < y:
+    print("x is less than y")
+elif x > y:
+    print("x is greater than y")
+else:
+    print("x is equal to y")
+#+end_src
+*** or
+** grade.py — and
+#+begin_src python
+if score >= 90 and score <= 100:
+    print("Grade: A")
+elif score >=80 and score < 90:
+    print("Grade: B")
+elif score >=70 and score < 80:
+    print("Grade: C")
+elif score >=60 and score < 70:
+    print("Grade: D")
+else:
+    print("Grade: F")
+#+end_src
+
+same n of questions, but better code syntax:
+#+begin_src python
+  if 90 <= score <= 100:
+      print("Grade: A")
+  elif 80 <= score < 90:
+      print("Grade: B")
+  elif 70 <= score < 80:
+      print("Grade: C")
+  elif 60 <= score < 70:
+      print("Grade: D")
+  else:
+      print("Grade: F")
+#+end_src
+
+asking less questions, because I'm not checking both upper and lower bounds: if I get 89, it's greater than 80, less than 90. no need to check twice!
+#+begin_src python
+if score >= 90:
+    print("Grade: A")
+elif score >= 80:
+    print("Grade: B")
+elif score >= 70:
+    print("Grade: C")
+elif score >= 60:
+    print("Grade: D")
+else:
+    print("Grade: F")
+#+end_src
+
+this shows very well the importance of elif and of mutually exclusive questions:
+#+begin_src python
+if score >= 90:
+    print("grade: A")
+if score >= 80:
+    print("grade: B")
+if score >= 70:
+    print("grade: C")
+if score >= 60:
+    print("grade: D")
+#+end_src
+
+output:
+grade: 90
+grade: A
+grade: A
+grade: B
+grade: C
+grade: D
+** parity.py — %
+% = how much is left over after dividing one number by another.
+
+defining if x is even or odd — can x be cleanly divided by 2?
+#+begin_src python
+if x % 2 == 0:
+    print("x is even.")
+else:
+    print("x is odd.")
+#+end_src
+*** is_even() — custom function, returning bools
+#+begin_src python
+def main():
+    x = int(input("what's x? "))
+    if is_even(x):
+        print("x is even. ")
+    else:
+        print("x is odd. ")
+
+def is_even(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False
+
+main()
+#+end_src
+
+pythonic solution:
+#+begin_src python
+def is_even(n):
+return True if n % 2 == 0 else False
+#+end_src
+best solution
+#+begin_src python
+def is_even():
+    return n % 2 == 0
+#+end_src
+*** house.py — match
+#+begin_src python
+match name:
+    case "Harry" | "Hermione" | "Ron":
+        print("Gryffindor")
+    case "Draco":
+        print("Slytherin")
+    case _:
+        print("who?")
+#+end_src
+*** TODO Problem set 1
+**** TODO Deep thought
+**** TODO Home federal savings bank
+**** TODO File extensions
+**** TODO Math interpreter
+**** TODO Meal time
