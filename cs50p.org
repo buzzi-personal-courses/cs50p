@@ -154,9 +154,9 @@ hello(name)
 
 !!!
 #+begin_src python
-
-
-def hello(to="world"):
+def main():
+    name = input("what's your name? ")
+    hello(name)
 
 
 def hello(to="world"):
@@ -343,9 +343,959 @@ match name:
     case _:
         print("who?")
 #+end_src
-*** TODO Problem set 1
-**** TODO Deep thought
-**** TODO Home federal savings bank
-**** TODO File extensions
-**** TODO Math interpreter
-**** TODO Meal time
+*** DONE Problem set 1
+**** DONE Deep thought
+**** DONE Home federal savings bank
+**** DONE File extensions
+**** DONE Math interpreter
+**** DONE Meal time
+* 2 — Loops
+** cat.py — while loops
+while loop —> a bool condition
+the counting on your finger thing is genius and it made further understand something i thought i already understood: counting down from 3 — "do i have any fingers up still?" is the question the while loops asks
+#+begin_src python
+i = 3
+while i != 0:
+    print("meow")
+    i = i - 1
+#+end_src
+or,
+#+begin_src python
+i = 1
+while i <= 3:
+    print("meow")
+    i = i + 1
+#+end_src
+even better starting from 0, and succinting the syntax
+#+begin_src python
+i = 0
+while i < 3:
+    print("meow")
+    i += 1
+#+end_src
+
+** lists & for loops
+#+begin_src python
+for i in [0, 1, 2]:
+    print("meow")
+#+end_src
+
+range()
+#+begin_src python
+for i in range(3):
+    print("meow")
+#+end_src
+
+pythonic syntax where a variable is needed by the program but not by the programmer: `for _ in range(3)`
+
+even more pythonic: `print("meow\n" * 3, end="")`
+#+begin_src python
+# forcing the user to give a positive value
+while True:
+    n = int(input("what's n? "))
+    if n > 0:
+        break
+
+# print that amount of times
+for _ in range(n):
+    print("meow")
+#+end_src
+standard formula for this kinda thing.
+
+same thing but custom function:
+#+begin_src python
+def main():
+    number = get_number()
+    meow(number)
+
+def meow(n):
+    for _ in range(n):
+        print("meow")
+
+def get_number():
+    while True:
+        n = int(input("what's n? "))
+        if n > 0:
+            return n
+main()
+#+end_src
+beautiful!
+
+** hogwarts.py — more on lists, len
+#+begin_src python
+students = ["Harry", "Hermione", "Ron"]
+print(students[0])
+print(students[1])
+print(students[2])
+#+end_src
+
+with loop:
+#+begin_src python
+students = ["Harry", "Hermione", "Ron"]
+
+for student in students:
+    print(student)
+#+end_src
+
+len()!!
+#+begin_src python
+students = ["Harry", "Hermione", "Ron"]
+
+for i in range(len(students)):
+    print(i + 1, students[i])
+#+end_src
+** dicts
+data structures that allow the association of one value to another (quite like an actual dictionary!). keys -> values
+
+i can create multiple lists and arbitrarily decide that the first element of list 1 is associated with the first element of list 2,:
+#+begin_src python
+students = ["Harry", "Hermione", "Ron", "Draco"]
+houses = ["Gryffindor", "Gryffindor", "Gryffindor", "Slytherin"]
+#+end_src
+but that gets messy quick. dictionaries!
+#+begin_src python
+students = {
+    "Hermione": "Gryffindor",
+    "Harry": "Gryffindor",
+    "Ron": "Gryffindor",
+    "Draco": "Slytherin"
+}
+print(students["Hermione"])
+#+end_src
+
+output: `Gryffindor`.
+
+#+begin_src python
+for student in students:
+    print(student)
+#+end_src
+
+output: `Hermione, Harry, Ron, Draco` — only **keys**.
+
+#+begin_src python
+for student in students:
+    print(student, students[student])
+
+python hogwarts.py output:
+Hermione Gryffindor
+Harry Gryffindor
+Ron Gryffindor
+Draco Slytherin
+#+end_src
+
+we can also make **lists of dictionaries**.
+#+begin_src python
+students = [
+    {
+        "name": "Hermione",
+        "house": "Gryffindor",
+        "patronus": "otter"
+    },
+    {
+        "name": "Harry",
+        "house": "Gryffindor",
+        "patronus": "stag"
+    },
+    {
+        "name": "Ron",
+        "house": "Gryffindor",
+        "patronus": "terrier"
+    },
+    {
+        "name": "Draco",
+        "house": "Slytherin",
+        "patronus": None
+    }
+]
+#+end_src
+note: None data type
+
+#+begin_src python
+for student in students:
+    print(student["name"])
+
+python hogwarts.py
+Hermione
+Harry
+Ron
+Draco
+#+end_src
+
+#+begin_src python
+for student in students:
+    print(student["name"], student["house"], student["patronus"], sep=", ")
+
+python hogwarts.py
+Hermione, Gryffindor, otter
+Harry, Gryffindor, stag
+Ron, Gryffindor, terrier
+Draco, Slytherin, None
+#+end_src
+** mario.py — nesting loops & more on custom functions
+#+begin_src python
+def main():
+    print_column(3)
+
+def print_column(height):
+    for _ in range(height):
+        print("#")
+    or
+    print("#\n" * height, end="")
+
+main()
+#+end_src
+
+#+begin_src python
+def main():
+    height = int(input("what's the height? "))
+    print_column(height)
+
+def print_column(n):
+    for _ in range(n):
+        print("#")
+
+main()
+#+end_src
+
+#+begin_src python
+def main():
+    print_row(4)
+
+def print_row(width):
+    print("?" * width)
+
+main()
+#+end_src
+
+#+begin_src python
+def main():
+    print_square(3)
+
+def print_square(size):
+
+    # for each row in square
+    for i in range(size):
+
+        #for each brick in row
+        for j in range(size):
+
+            # print brick
+            print("#", end="")
+
+        # within the inner loop: finished the row, next row
+        print()
+main()
+#+end_src
+
+#+begin_src python
+def main():
+    print_square(3)
+
+def print_square(size):
+    for i in range(size):
+        print("#" * size)
+main()
+#+end_src
+
+#+begin_src python
+def main():
+    print_square(3)
+
+def print_square(size):
+    for i in range(size):
+        print_row(size)
+
+def print_row(width):
+    print("#" * width)
+main()
+#+end_src
+** Shorts
+*** Dictionaries
+**** report.py
+#+begin_src python
+def main():
+    ...
+
+def create_report(spacecraft):
+    return f"""
+    ========= REPORT =========
+    Name: TO DO
+    Distance: TO DO
+    ==========================
+    """
+#+end_src
+
+**Creating a dict**
+#+begin_src python
+spacecraft = {
+    "name": "Voyager 1",
+    "distance": 163
+}
+print(create_report(spacecraft))
+
+def create_report(spacecraft):
+    return f"""
+    ========= REPORT =========
+    Name: {spacecraft["name"]}
+    Distance: {spacecraft["distance"] AU
+    ==========================
+    """
+#+end_src
+
+**Accessing a key**
+let's suppose I'm trying to access a key that doesn't exist:
+#+begin_src python
+spacecraft = {
+    "name": "Voyager 1"
+}
+
+... Distance: {spacecraft["distance"]} AU
+#+end_src
+output: `KeyError: 'dstance'`
+
+there's a function called .get() that allows us to /attempt/ accessing a key, and if it doesn't exist, return a value we decided.
+#+begin_src
+    ========= REPORT =========
+    Name: {spacecraft.get("name", "Unknown")}
+    Distance: {spacecraft.get("distance", "Unknown")} AU
+    ==========================
+
+/output/:
+    ========= REPORT =========
+    Name: James Webb Space Telescope
+    Distance: Unknown AU
+    ==========================
+#+end_src
+
+**Adding a key**
+#+begin_src python
+spacecraft = {
+    "name": "Voyager 1"
+}
+
+spacecraft["distance"] = 163
+
+/output/:
+    ========= REPORT =========
+    Name: James Webb Space Telescope
+    Distance: 163 AU
+    ==========================
+#+end_src
+
+or with a function called .update()
+#+begin_src python
+spacecraft = {
+        "name": "James Webb Space Telescope"
+    }
+    spacecraft.update({
+        "distance": 0.01,
+        "orbit": "Sun"
+    })
+
+/output/:
+   ========= REPORT =========
+    Name: James Webb Space Telescope
+    Distance: 0.01 AU
+    Orbit: Sun
+    ==========================
+#+end_src
+**** distances.py — iterating over dicts; keys() & values()
+keys(): returns all the keys of a dict
+#+begin_src python
+for name in distances.keys():
+    print(f"{name} is {distances[name]} AU from Earth.")
+#+end_src
+
+#+begin_src python
+for distance in distances.values():
+        print(f"{distance} AU is {convert(distance)} in meters.")
+#+end_src
+*** More on dictionary methods
+**** bee.py
+#+begin_src python
+WORDS = {
+    "PAIR": 4,
+    "HAIR": 4,
+    "CHAIR": 5
+    }
+
+def main():
+    print("Welcome to Spelling Bee!")
+    print("Your letters are: A I P C R H G")
+
+    while len(WORDS) > 0:
+        print(f"{len(WORDS)} left!")
+        guess = input("Guess a word: ")
+
+        # TO DO: Check if guess in dictionary
+
+    print("That's the game!")
+
+main()
+#+end_src
+
+pop() — returns the value associated with the key AND remove the key from the dict.
+
+clear() — remove all keys
+
+items() — returns keys and values:
+#+begin_src python
+for key_word, value_points in WORDS.items():
+    print(f"{key_word} was worth {value_points}")
+#+end_src
+*** For loops
+**** letters.py
+#+begin_src python
+names = ["Mario", "Luigi", "Daisy", "Yoshi"]
+
+for i in range(len(names)):
+    print(i)
+
+/output/:
+0
+1
+2
+3
+#+end_src
+
+#+begin_src python
+names = ["Mario", "Luigi", "Daisy", "Yoshi"]
+
+for i in range(len(names)):
+    print(names[i])
+
+/output/:
+Mario
+Luigi
+Daisy
+Yoshi
+#+end_src
+
+#+begin_src python
+for i in range(len(names)):
+    print(write_letter(names[i], "Princess Peach"))
+
+#+end_src
+
+even better:
+#+begin_src python
+for name in names:
+    print(write_letter(name, "Princess Peach"))
+#+end_src
+*** Lists
+**** results.py — append, remove, extend, reverse
+dinamically adding items to list:
+#+begin_src python
+results = ["Mario", "Luigi"]
+
+results.append("Princess")
+results.extend(["Bowser, Donkey Kong Jr"])
+#+end_src
+
+Here Bowser is 7th; we're removing him, then re-adding him in a specific position (if we were to append, he'd go last):
+#+begin_src python
+results = ["Mario", "Luigi", "Princess", "Yoshi", "Koopa Troopa", "Toad", "Bowser", "Donkey Kong Jr"]
+
+results.remove("Bowser")
+results.insert(0, "Bowser")
+#+end_src
+
+*** List methods
+**** sokoban.py
+pop():
+#+begin_src python
+def main():
+    history = []
+
+    while True:
+        action = input("Action: ")
+        history.append(action)
+        print(history)
+main()
+#+end_src
+
+#+begin_src python
+def main():
+    history = []
+
+    while True:
+        action = input("Action: ")
+
+        if action == "Undo":
+            undone = history.pop()
+            print(f"Undone: {undone}")
+        elif action == "Restart":
+            history.clear()
+        else:
+            history.append(action)
+
+        print(history)
+
+main()
+
+/output/:
+Action: Up
+['Up']
+Action: Down
+['Up', 'Down']
+Action: Left
+['Up', 'Down', 'Left']
+Action: Undo
+Undone: Left
+['Up', 'Down']
+Action: Restart
+[]
+Action: Right
+['Right']
+#+end_src
+*** String methods
+#+begin_src python
+SHOWS = [
+    "Avatar: The last airbender",
+    "Ben 10",
+    "Arthur",
+    "Spongebob Squarepants",
+    "Phineas and ferb",
+    "Kim possible",
+    "Jimmy Neutron",
+    "the Proud family "
+]
+
+def main():
+    cleaned_shows = []
+    for show in SHOWS:
+        cleaned_shows.append(show.title().strip())
+    print('\n'.join(cleaned_shows))
+
+main()
+#+end_src
+*** String slicing
+**** phone.py
+#+begin_src python
+def main():
+    phone = "6174951000"
+    print(phone[0:3])
+
+main()
+#+end_src
+where 0 — inclusive! — is "where to start" up until "the third index" — exclusive!
+
+last 4 digits:
+#+begin_src python
+def main():
+    phone = "617-495-1000"
+    print(phone[8:])
+
+main()
+#+end_src
+but this implies i know the total number, I counted, and decided I wanted the last 4 so 12 - 4 = 8. same thing can be done but just literally "last 4", regardless of how many in the string:
+#+begin_src python
+def main():
+    phone = "617-495-1000"
+    print(phone[-4:])
+
+main()
+#+end_src
+*** Tuples
+**** location.py
+
+#+begin_src python
+def main():
+    # latitude = 42.376
+    # longitude = -71.115
+    coordinates = (42.376, -71.115)
+    print(f"latitude: {coordinates[0]}; longitude: {coordinates[1]}")
+main()
+#+end_src
+
+unpacking tuples:
+#+begin_src python
+coordinates = (42.376, -71.115)
+latitude, longitude = coordinates
+print(f"latitude: {latitude}; longitude: {longitude}")
+#+end_src
+which simply gives the first value to the first variable, and the second to the second
+
+tuples are not lists; i actually can't add/change/reassign/access (through index) values in tuples (i.e. `coordinates[0] = new_value` wouldn't work). but, if i'm sure that i don't need changing values, i get the benefit of efficiency:
+#+begin_src python
+import sys
+
+def main():
+    coordinates_tuple = (42.376, -71.115)
+    coordinates_list = [42.376, -71.115]
+    print(f"{sys.getsizeof(coordinates_tuple)} bytes")
+    print(f"{sys.getsizeof(coordinates_list)} bytes")
+main()
+
+/output/:
+56 bytes
+72 bytes
+#+end_src
+*** While loops
+**** water.py & soil.py
+ngl this was a weird one.
+
+** DONE Problem set 2
+*** [X] camelCase
+*** [X] coke machine
+*** [X] twttr
+*** [X] vanity plates
+*** [X] nutrition facts
+* 3 — Exceptions
+** hello.py, number.py — Syntax Errors & Runtime Errors
+SyntaxError: literally how you typed your code — the syntax has an error
+#+begin_src python
+print("hello, world)
+
+/output/:
+SyntaxError: unterminated string literal
+#+end_src
+unterminated, well, not terminate it; string, string
+literal — something you literally typed, not a variable, but something like ""
+
+Syntax errors are on you to solve — go over the code and re-read.
+
+RuntimeErrors refer to those created by unexpected behavior within the program, and it's up to us writing it to write some code defensively — we've already been doing this: we want the user to input a number, they input a string that look like a number; let's put the function int() to force an integer.
+
+But even more of an extreme corner case, what if they input just a straight up word?
+Example:
+#+begin_src python
+x = input("What's x? ")
+print(x)
+
+//:
+What's x? cat
+ValueError: invalid literal for int() with base 10: 'cat'
+#+end_src
+
+ValueError: not  a typograsphical or syntactic mistake;
+invalid literal — what's literally been typed is invalid, per the int() with base 10 value type
+
+** error handling: try/except
+"literally /try/ to run some code, except if something happens; then I'll run something else"
+
+#+begin_src python
+try:
+    x = int(input("what's x? "))
+    print(f"x is {x}")
+except ValueError:
+    print("x is not an integer!")
+#+end_src
+
+in this case I can anticipate there could be a ValueError given the possible errors of the int() function.
+
+I have 2 lines in try, but ideally we should trying to do exclusively the one thing that could go wrong (raising an exception), so in this case print can be omitted (from the try)
+
+one naive option would be:
+#+begin_src python
+try:
+    x = int(input("what's x? "))
+except ValueError:
+    print(f"x is not an integer!")
+
+print(f"x is {x}")
+#+end_src
+
+but now i have a new problem! `NameError: name 'x' is not defined`
+Name Error usually refers to my code specifically, maybe I'm doing something with a variable or something that I shouldn't. It's not a scope issue though here, not in Python!
+
+it's more about **order of operation**: the ValueError caught is basically making it so that the entire portion right of the = sign ("int(input("what's x? "))") is never actually being assigned to x! and python reads code left to right.
+** try/except/else
+try to do... except if this happens ... else, if it doesn't happen, do this.
+#+begin_src python
+try:
+    x = int(input("what's x? "))
+except ValueError:
+    print(f"x is not an integer!")
+else:
+    print(f"x is {x}")
+#+end_src
+
+so, case 1:
+#+begin_src
+$ python number.py
+what's x? 50
+x is 50
+#+end_src
+try to execute input; the except condition never happens: skip line 3 and 4, go ahead to the else.
+
+case 2:
+#+begin_src
+$ python number.py
+what's x? cat
+x is not an integer!
+#+end_src
+try to execute input; wait! the exception happened! execute that block of code, skip line 5 and 6 (or don't reach them at all)
+** reprompting through loop
+`while True`: looping forever, unless we break out of it early
+#+begin_src python
+while True:
+    try:
+        x = int(input("what's x? "))
+    except ValueError:
+        print(f"x is not an integer!")
+    else:
+        break
+
+print(f"x is {x}")
+#+end_src
+
+this runs until the user inputs what I want
+#+begin_src
+$ python number.py
+what's x? cat
+x is not an integer!
+what's x? 2.5
+x is not an integer!
+what's x? 50
+x is 50
+#+end_src
+
+the same code, slightly different:
+#+begin_src python
+while True:
+    try:
+        x = int(input("what's x? "))
+        break
+    except ValueError:
+        print(f"x is not an integer!")
+
+print(f"x is {x}")
+#+end_src
+technically also correct; kinda up to personal preference. on the scale: the logic of only trying 1 thing, the cost of 2 more lines of code
+** custom get_int()
+#+begin_src python
+def get_int():
+    while True:
+        try:
+            x = int(input("what's x? "))
+        except ValueError:
+            print(f"x is not an integer!")
+        else:
+            break
+    return x
+#+end_src
+
+always always always need to return! i kinda tend to think of it as "does it take in an argument, or does it return a value?" — makes no sense, could easily be both; they're not in the same realm. it's about /producing/: if it's not a side effect, it's a return value.
+
+let's go shorter:
+#+begin_src python
+def get_int():
+    while True:
+        try:
+            x = int(input("what's x? "))
+        except ValueError:
+            print(f"x is not an integer!")
+        else:
+            return x
+#+end_src
+return is kinda stronger than break; it breaks AND return a value — connection with that coin pset!! return 0!! in that case there was also the mathematical aspect of returning 0, but it was also about return!
+
+and even shorter:
+#+begin_src python
+def get_int():
+    while True:
+        try:
+            x = int(input("what's x? "))
+            return x
+        except ValueError:
+            print(f"x is not an integer!")
+#+end_src
+
+and shorter:
+#+begin_src python
+def get_int():
+    while True:
+        try:
+            return int(input("what's x? "))
+        except ValueError:
+            print(f"x is not an integer!")
+#+end_src
+the idea is that if i'm defining a variable just to immediately return it, and it has no other use, hey maybe let's just cut it out directly. having said that, i do love variables.
+** pass
+let's catch the exception, but let's ignore it
+#+begin_src python
+def get_int():
+    while True:
+        try:
+            return int(input("what's x? "))
+        except ValueError:
+            pass
+#+end_src
+
+#+begin_src
+$ python number.py
+what's x? cat
+what's x? dog
+what's x? 50
+x is 50
+#+end_src
+
+Final refinement: right now, x is hardcoded everywhere ('magic'); main is defining a var called x, and get int is asking for a variable called x, but it'd be nice if the caller, main, doesn't have to know what the callee is calling its variables, and viceversa. because what if main wants to ask for y? or z?
+
+adding the prompt as a parameter to get_int()
+#+begin_src python
+def main():
+    x = get_int("what's x? ")
+    print(f"x is {x}")
+
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            pass
+
+main()
+#+end_src
+so that is then up to main to decide.
+
+I haven't changed the functionality, but it's more dynamic and re-usable.
+** raise
+raise your own exceptions. Not yet! future lecture.
+
+** Shorts
+*** Debugging
+**** mario.py — print & vscode debugger
+*** Handling exceptions
+**** distances.py
+#+begin_src python
+distances = {
+    "Voyager 1": "163",
+    "Voyager 2": "136",
+    "Pioneer 10": "80 AU",
+    "New Horizons": "58",
+    "Pioneer 11": "44 AU",
+}
+
+
+def main():
+    spacecraft = input("Enter a spacecraft: ")
+    m = convert(distances[spacecraft])
+    print(f"{m} m away")
+
+
+def convert(au):
+    return au * 149597870700
+
+main()
+#+end_src
+
+MemoryError — "163", the distance, is actually a string; so when I'm passing it into convert(), I'm essentially saying print "163" 149597870700 amount of times (in Python, * for strings means this). Not only is it not what I want, but it's too costly.
+
+Ok so now I know I want "163" to be 163.
+#+begin_src python
+def main():
+    spacecraft = input("Enter a spacecraft: ")
+    au = float(distances[spacecraft])
+    m = convert(au)
+    print(f"{m} m away")
+#+end_src
+float() just because it's more versatile and defensive than int().
+
+ValueError — but now let's see Pioneer 10, for example: "80 AU" — it doesn't seem like something that can be converted to a number!
+
+let's try to handle it with try/except
+#+begin_src python
+try:
+    au = float(distances[spacecraft])
+
+except ValueError:
+    print(f"Can't convert {distances[spacecraft]} to a float.")
+    return
+#+end_src
+
+
+KeyError: what if the user inputs a spacecraft that doesn't exist in my dict?
+
+#+begin_src output
+$ python distances.py
+Enter a spacecraft: James Webb Telescope
+James Webb Telescope is not in dictionary.
+
+$ python distances.py
+Enter a spacecraft: Pioneer 10
+Can't convert 80 AU to a float.
+#+end_src
+*** Raising exceptions
+**** pace.py
+#+begin_src python
+def main():
+   pace = get_pace(miles=26.2, minutes=180)
+   print(f"You need to run each mile in {round(pace, 2)} minutes.")
+
+def get_pace(miles, minutes):
+    return minutes / miles
+
+main()
+#+end_src
+
+let's hypothesize something goes wrong in my program or the user used the program incorrectly such as that the value of minutes is invalid (o, for example); well in that case i wouldn't want to return minutes / miles, so I'll handle it by anticipating it
+#+begin_src python
+def get_pace(miles, minutes):
+    if not minutes > 0:
+        raise Exception()
+    return minutes / miles
+#+end_src
+
+you can read the python docs for every exception tipe; Exception() is the most general.
+
+without it:
+#+begin_src
+$ python pace.py
+You need to run each mile in 0.0 minutes.
+#+end_src
+Non sensical, and I can't tell where something went wrong.
+
+with it:
+#+begin_src
+$ python pace.py
+Traceback (most recent call last):
+  File "/workspaces/238662840/shorts/3/pace.py", line 12, in <module>
+    main()
+    ~~~~^^
+  File "/workspaces/238662840/shorts/3/pace.py", line 2, in main
+    pace = get_pace(miles=26.2, minutes=0)
+  File "/workspaces/238662840/shorts/3/pace.py", line 8, in get_pace
+    raise Exception()
+Exception
+#+end_src
+
+There actually is an exception dedicated to when the value (that, for example, the user gave) is of the right type, but in the wrong range: ValueError, our old pal.
+
+#+begin_src
+if not minutes > 0:
+   raise ValueError("Invalid value for minutes.")
+#+end_src
+and I can specify which error message to show.
+
+Important! When raising: You're often creating an exception object, which is why you use parentheses:
+
+raise ValueError("Something went wrong")
+
+The parentheses let you pass a message or other arguments. That said, you can raise an exception class without parentheses in some cases (raise ValueError), and Python will instantiate it for you—but using parentheses is the more explicit and common style.
+
+When catching with except: You're referring to the exception class (or type), not creating an instance, so no parentheses are needed:
+
+except ValueError:
+    ...
+
+You could add parentheses if you're catching multiple exceptions as a tuple:
+
+except (ValueError, TypeError):
+    ...
+
+
+** TODO Problem set 3
+*** [ ] Fuel Gauge
+*** [ ] Felipe's Taqueria
+*** [ ] Grocery List
+*** [ ] Outdated
+
+* TODO go over pset2
+in 2 ways: explaining and understanding; better design other than "just working"
+
+coke: return 0 — why was that enough? it has to do with accumulation. explain in words, as if to somebody else
+camel + twttr — nothing i didn't understand here, it just puts list methods into perspective, so easier to understand and learn. need to revisit
+nutrition — found out you can use if something in dict; also, the syntax of dict[key/"key"]
+plates — https://stackoverflow.com/questions/9979970/why-does-python-use-else-after-for-and-while-loops else after loop
